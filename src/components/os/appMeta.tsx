@@ -21,6 +21,7 @@ import {
   FaFolderOpen,
   FaGithub,
   FaGraduationCap,
+  FaHandshake,
   FaIdCard,
   FaImages,
   FaInfoCircle,
@@ -54,14 +55,7 @@ export const STATUSBAR_H = 36;
 export const HOMEBAR_H = 22;
 export const MOBILE_QUERY = "(max-width: 767px)";
 
-export const EMAIL = "shubhv2@gmail.com";
-export const LINKS = {
-  github: "https://github.com/svashisht-cloud",
-  linkedin: "https://www.linkedin.com/in/shubh-vashisht/",
-  youtube: "https://www.youtube.com/@shubhy_vashisht",
-  /** Book a 1:1 call. */
-  topmate: "https://topmate.io/shubhvashisht",
-};
+export { EMAIL, LINKS } from "./socialLinks";
 
 export function describe(kind: AppKind, payload?: AppPayload): { id: string; title: string } {
   switch (kind) {
@@ -124,6 +118,8 @@ export function describe(kind: AppKind, payload?: AppPayload): { id: string; tit
       return { id: "console", title: "Console" };
     case "activity":
       return { id: "activity", title: "Activity Monitor" };
+    case "contributions":
+      return { id: "contributions", title: "GitHub Contributions" };
     case "info":
       return {
         id: `info:${payload?.label ?? "site"}`,
@@ -162,6 +158,7 @@ const SIZES: Record<AppKind, [number, number]> = {
   achievements: [600, 580],
   console: [680, 460],
   activity: [640, 480],
+  contributions: [800, 340],
 };
 
 export function defaultSize(kind: AppKind, payload?: AppPayload): [number, number] {
@@ -207,6 +204,8 @@ export function appName(kind: AppKind | undefined, payload?: AppPayload): string
       return "Console";
     case "activity":
       return "Activity Monitor";
+    case "contributions":
+      return "Contributions";
     case "demo":
       return payload?.project?.name ?? "Demo";
     case "project":
@@ -270,6 +269,8 @@ const ICONS: Record<string, IconSpec> = {
   linkedin: { icon: FaLinkedin, c1: "#7cc0ff", c2: "#0a5cb8" },
   youtube: { icon: FaYoutube, c1: "#ff8a80", c2: "#c4100b" },
   topmate: { icon: TopmateLogo as IconType, c1: "#ffffff", c2: "#e6e8ec" },
+  business: { icon: FaHandshake, c1: "#ffd9a8", c2: "#c2571a" },
+  contributions: { icon: FaGithub, c1: "#9be9a8", c2: "#216e39" },
   photos: { icon: FaImages, c1: "#ffe08a", c2: "#e0631d" },
   terminal: { icon: FaTerminal, c1: "#5a5f66", c2: "#101215" },
   prefs: { icon: FaCog, c1: "#e2e5ea", c2: "#6b7480" },

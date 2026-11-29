@@ -174,6 +174,7 @@ export function buildIndex(): Item[] {
     ["LinkedIn", LINKS.linkedin],
     ["YouTube", LINKS.youtube],
     ["Book a call on Topmate", LINKS.topmate],
+    ["Hire me: my business site", LINKS.business],
     [`Email ${EMAIL}`, `mailto:${EMAIL}`],
   ];
   for (const [title, href] of links) {

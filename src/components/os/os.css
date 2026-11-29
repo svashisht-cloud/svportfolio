@@ -6854,3 +6854,134 @@ button.os-set-row:active {
 .is-mobile select {
   font-size: 16px;
 }
+
+/* =====================================================================
+   GitHub Contributions (ContributionsApp.tsx) + the GitHub widget.
+   GitHub's own palettes: light by default, dark under data-theme="dark".
+   ===================================================================== */
+.os-root {
+  --contrib-0: #ebedf0;
+  --contrib-1: #9be9a8;
+  --contrib-2: #40c463;
+  --contrib-3: #30a14e;
+  --contrib-4: #216e39;
+}
+.os-root[data-theme="dark"] {
+  --contrib-0: #161b22;
+  --contrib-1: #0e4429;
+  --contrib-2: #006d32;
+  --contrib-3: #26a641;
+  --contrib-4: #39d353;
+}
+.os-contrib {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 16px 18px;
+  overflow: auto;
+  color: var(--ink);
+  background: var(--win-bg, #fff);
+}
+.os-contrib-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.os-contrib-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: normal;
+}
+.os-contrib-box {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 12px 14px 10px;
+}
+.os-contrib-box.is-loading .os-contrib-cell {
+  animation: os-contrib-pulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes os-contrib-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+.os-contrib-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.os-contrib-grid {
+  display: block;
+  margin: 0 auto;
+  max-width: none;
+}
+.os-contrib-text {
+  font-size: 9px;
+  fill: var(--ink-dim);
+}
+.os-contrib-cell {
+  fill: var(--contrib-0);
+  stroke: rgba(27, 31, 35, 0.06);
+  stroke-width: 1;
+}
+.os-root[data-theme="dark"] .os-contrib-cell {
+  stroke: rgba(255, 255, 255, 0.05);
+}
+.os-contrib-cell.is-l1 { fill: var(--contrib-1); }
+.os-contrib-cell.is-l2 { fill: var(--contrib-2); }
+.os-contrib-cell.is-l3 { fill: var(--contrib-3); }
+.os-contrib-cell.is-l4 { fill: var(--contrib-4); }
+.os-contrib-grid:not(.is-mini) .os-contrib-cell:hover {
+  stroke: var(--ink);
+}
+.os-contrib-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--ink-dim);
+}
+.os-contrib-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.os-contrib-legend svg:first-of-type {
+  margin-left: 3px;
+}
+.os-contrib-legend svg:last-of-type {
+  margin-right: 3px;
+}
+.os-contrib-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.os-contrib-stats div {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--panel, #f2f3f5);
+}
+.os-contrib-stats dt {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.os-contrib-stats dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+}
+.os-widget--github .os-contrib-grid {
+  margin: 0;
+}
+.os-w-contrib-total {
+  margin-top: 6px !important;
+}
