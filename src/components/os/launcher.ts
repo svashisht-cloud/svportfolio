@@ -32,6 +32,7 @@ export const APPS: LaunchItem[] = [
   { key: "photos", label: "Photos", kind: "photos" },
   { key: "music", label: "Music", kind: "music" },
   { key: "terminal", label: "Terminal", kind: "terminal" },
+  { key: "contributions", label: "Contributions", kind: "contributions" },
   { key: "virtualpc", label: "Virtual PC", kind: "virtualpc" },
   { key: "contact", label: "Mail", kind: "contact" },
 ];
@@ -41,6 +42,7 @@ export const LINK_ITEMS: LaunchItem[] = [
   { key: "linkedin", label: "LinkedIn", icon: "linkedin", href: LINKS.linkedin },
   { key: "youtube", label: "YouTube", icon: "youtube", href: LINKS.youtube },
   { key: "topmate", label: "Topmate", icon: "topmate", href: LINKS.topmate },
+  { key: "business", label: "Hire Me", icon: "business", href: LINKS.business },
 ];
 
 /** Where the next window should zoom out of (phone home screen icon), in viewport pixels. */

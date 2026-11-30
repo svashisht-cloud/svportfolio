@@ -22,7 +22,8 @@ src/
     songs.ts          — songs[] for the Music window ({ title, artist, src, cover? }); files in public/music/ (128 kbps mp3)
     widgets.ts        — text for the sticky-note widget
     resumeText.ts     — plain-text résumé for ShubhGPT (no phone number); update when resume.pdf changes
-    knowledge.ts      — ShubhGPT knowledge entries (first-person, generated from portfolioData + About facts)
+    knowledge.ts      — ShubhGPT knowledge entries (first-person, generated from portfolioData + About facts); links/email come from `socialLinks.ts`
+    api/github/route.ts — GET → `{ user, total, weeks }`: reads GitHub's public calendar fragment (`github.com/users/<GITHUB_USER>/contributions`, no token) via `parseContributions`; cached 6 h (fetch revalidate + `s-maxage`); 502 `{ error }` on failure
     globals.css       — Tailwind import, CSS custom properties (still used by the demos)
   components/
     os/               — the retro Mac OS X–style desktop (see below)
@@ -30,7 +31,11 @@ src/
       WindowManager.tsx — window state (reducer + context), workArea(), useWM()/useWMState()
       Window.tsx        — window chrome: traffic lights, drag, resize, open/close/minimize animations
       apps.tsx          — AppBody (memoized) + one component per window kind
-      appMeta.tsx       — constants, links, describe()/defaultSize()/appName(), AppIcon
+      appMeta.tsx       — constants, describe()/defaultSize()/appName(), AppIcon; re-exports EMAIL/LINKS from socialLinks.ts
+      socialLinks.ts    — EMAIL, LINKS (github, linkedin, youtube, topmate, business), GITHUB_USER; plain module so server code (API routes, knowledge.ts) can import it
+      contributions.ts  — plain module: ContribDay/Contributions types, parseContributions(html) (cells' data-date/data-level + tool-tip counts, grouped into Sunday-first weeks), contribStats() (longest/current streak, busiest day), dayLabel(), monthOf()
+      useContributions.ts — client hook: fetches /api/github once per page load and shares the state (loading/ready/error) between the window and widget; an error lets the next mount retry
+      ContributionsApp.tsx — GitHub Contributions window, drawn like github.com: SVG grid (`ContribGrid`, 10px cells on a 13px step, months on top, Mon/Wed/Fri, `<title>` tooltips), Less→More legend, View on GitHub, stats (longest/current streak, busiest day); grid scrolls horizontally and starts at the latest week; pulsing blank grid while loading
       FinderSidebar.tsx — pinned Finder sidebar + FinderList (Projects / Experience source list); collapses to an icon rail (FinderRail) via `prefs.sidebar`
       MenuBar.tsx       — top menu bar with working menus and clock; logo menu: About This Developer (sysinfo), About This Site, Software Update…, System Preferences…, résumé, Restart/Shut Down/Log Out
       Dock.tsx          — magnifying dock, running dots, bounce, minimized-window tiles (desktop only)
@@ -57,13 +62,13 @@ src/
       commands.ts       — pure command handlers for the Terminal (run, complete, banner, findTarget)
       BootScreen.tsx    — Boot (first visit per tab) and Login (after Log Out)
       ContextMenu.tsx   — right-click menu (fixed `.os-context-wrap`, clamped to the viewport); entries can be `checked` (menuitemcheckbox, stays open on click) or have a `submenu` (opens on hover/focus/→, ← closes, flips left near the edge); `items` may be a function, re-run on prefs changes so checks stay live
-      widgetList.ts     — WIDGETS (id + name, in stacking order), WidgetId, DEFAULT_WIDGETS (clock, weather, note)
+      widgetList.ts     — WIDGETS (id + name, in stacking order; includes the opt-in `github` widget), WidgetId, DEFAULT_WIDGETS (clock, weather, note)
       widgetMenu.ts     — widgetMenu() ("Widgets ▸" checkbox submenu + Hide All/Show Widgets) and setWidgetShown() (ticking a widget while all are hidden shows only that one; Show Widgets brings back the previous set)
       Music.tsx         — MusicProvider (single <audio> + lazy Web Audio AnalyserNode), MusicApp window (turntable stage, canvas Visualizer, EqBars), NowPlaying menu-bar item
       prefs.ts          — wallpaper + appearance store (useSyncExternalStore, localStorage)
       useSelection.ts   — Finder-style selection hook (click, Cmd/Ctrl, Shift, rubber band, keys)
       useTilt.ts        — pointer-follow tilt + shine handlers (sets --rx/--ry/--sx/--sy)
-      Widgets.tsx       — draggable desktop widgets (clock, sticky note, now playing, Dallas weather, top tech, tile puzzle); only those in `prefs.shownWidgets` render; unmoved ones stack without gaps in the right-hand column (`SLOT_H` per widget, measured heights + gap; the tile has its own column); right-click a widget → Remove “…” Widget + the Widgets ▸ submenu; fade/scale in on show; weather comes from Open-Meteo (no key), refreshes every 30 min and is cached in `sessionStorage["sv-os-weather"]`; double-clicking Now Playing launches Music (`card()` takes an optional `onDoubleClick`)
+      Widgets.tsx       — draggable desktop widgets (clock, sticky note, now playing, Dallas weather, top tech, tile puzzle); only those in `prefs.shownWidgets` render; unmoved ones stack without gaps in the right-hand column (`SLOT_H` per widget, measured heights + gap; the tile has its own column); right-click a widget → Remove “…” Widget + the Widgets ▸ submenu; fade/scale in on show; weather comes from Open-Meteo (no key), refreshes every 30 min and is cached in `sessionStorage["sv-os-weather"]`; double-clicking Now Playing launches Music (`card()` takes an optional `onDoubleClick`); GitHub Activity (`GithubWidget`, opt-in) shows the last 13 weeks with `ContribGrid mini` + the yearly total, double-click opens Contributions
       Calendar.tsx      — month calendar from the menu-bar clock; milestones derived from data
       Toast.tsx         — ToastProvider / useToast() notification bubbles; toast(text, icon?, { onClick?, ms? }) — with onClick the toast is a button
       sounds.ts         — Web Audio synthesised UI sounds; play(name) is a no-op unless prefs.sound
@@ -213,10 +218,16 @@ On the wallpaper: New Folder, Change Desktop Background…, Clean Up (`wm.cleanU
 `AppIcon` draws `kind: "shubhgpt"` as `.os-icon--orb`: a glass sphere of layered radial gradients with a conic swirl, a faint "SV" and a ✦ sparkle. Its text is sized in `cqw` (the orb is a size container), so it scales anywhere. ShubhGPT.tsx uses `<Orb>` for the header and bot avatars; `thinking` (while typing) adds `.is-thinking`, a rotating swirl and a breathing glow.
 
 ### Dock (`Dock.tsx`)
-Projects, About, ShubhGPT, Experience, Case Files, one item per project with a `demoComponent`, Résumé, Photos, Music, Terminal, Mail | GitHub, LinkedIn, YouTube, Topmate | minimized windows | Trash. Magnification uses item centres measured on pointer-enter (mouse only). Items bounce on first launch; a triangle marks open windows.
+Projects, About, ShubhGPT, Experience, Case Files, one item per project with a `demoComponent`, Résumé, Photos, Music, Terminal, Contributions, Mail | GitHub, LinkedIn, YouTube, Topmate, Hire Me | minimized windows | Trash. Magnification uses item centres measured on pointer-enter (mouse only). Items bounce on first launch; a triangle marks open windows.
 
 ### Topmate (book a call)
 `LINKS.topmate` (appMeta; also in `knowledge.ts` for ShubhGPT) = https://topmate.io/shubhvashisht. Shown as: a primary "Book a call on Topmate" button under **Talk to me** in About, a "Book a call" button in the Mail toolbar, a dock/phone-grid link item (`LINK_ITEMS`, the vector `TopmateLogo` from appMeta (red disc, black outline + offset shadow, white pac-man; keeps its own colours, `.os-logo-topmate`) on a light tile via `ICONS.topmate`, and in the buttons and Settings row), Go → Book a Call (Topmate), phone Settings, Spotlight/phone Search links, and Terminal `contact`.
+
+### Business site (hire me)
+`LINKS.business` (`socialLinks.ts`) = https://svashisht-business.vercel.app/ (freelance: AI features, dashboards and MVPs; separate from the Arcfield project). Icon: `FaHandshake` (`ICONS.business`). Shown as: a "Work with me" button next to Topmate under **Talk to me** in About, a "Hire me" button in the Mail toolbar, a "Hire Me" dock/phone-grid link item (`LINK_ITEMS`), Go → Work With Me (Business Site), a phone Settings row, Spotlight/phone Search ("Hire me: my business site"), Terminal `contact`, and ShubhGPT (contact entry + a `business` entry).
+
+### GitHub Contributions (`contributions` kind)
+Window + opt-in widget, both fed by `useContributions()` → `/api/github`. Only public contributions show unless "Include private contributions on my profile" is on in GitHub's settings. Launch points: dock/phone grid (`launcher.ts` APPS), View → GitHub Contributions, `?w=contributions`, Terminal/Spotlight (`open contributions`, aliases github/commits). Colours are GitHub's palettes as `--contrib-0…4` on `.os-root` (dark values under `[data-theme="dark"]`); classes `.os-contrib-*`.
 
 ### Desktop icons (`Desktop.tsx` `DESKTOP_ICONS`)
 Kept to four to keep the desktop calm: About Me.txt, Projects, Résumé.pdf, ShubhGPT (plus any New Folders). Case Files, Photos and Mail are in the dock, Finder Favorites and Spotlight.

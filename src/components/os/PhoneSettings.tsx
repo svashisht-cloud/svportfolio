@@ -22,6 +22,7 @@ import {
   FaYoutube,
   FaCog,
   FaCheck,
+  FaHandshake,
 } from "react-icons/fa";
 import { LINKS, TopmateLogo } from "./appMeta";
 import { emit } from "./eggs/bus";
@@ -178,6 +179,7 @@ export default function PhoneSettings() {
             <Row icon={FaLinkedin} color="#0a66c2" label="LinkedIn" chevron={false} onClick={() => openTab(LINKS.linkedin)} />
             <Row icon={FaYoutube} color="#ff0000" label="YouTube" chevron={false} onClick={() => openTab(LINKS.youtube)} />
             <Row icon={TopmateLogo as IconType} color="#ffffff" label="Book a Call (Topmate)" chevron={false} onClick={() => openTab(LINKS.topmate)} />
+            <Row icon={FaHandshake} color="#e07a2e" label="Work With Me" chevron={false} onClick={() => openTab(LINKS.business)} />
           </ul>
           <ul className="os-set-group">
             <Row icon={FaSyncAlt} color="#8e8e93" label="Restart" chevron={false} onClick={() => emit("power", "restart")} />

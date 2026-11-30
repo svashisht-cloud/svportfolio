@@ -41,6 +41,7 @@ const APPS: Partial<Record<AppKind, string>> = {
   achievements: "Trophies",
   console: "Console",
   activity: "Activity Monitor",
+  contributions: "GitHub Contributions",
 };
 
 export function toSlug(kind: AppKind, payload?: AppPayload): string | null {

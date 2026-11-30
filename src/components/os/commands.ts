@@ -81,6 +81,7 @@ export const APPS: Target[] = [
   { name: "Trophies", kind: "achievements", aliases: ["achievements", "bug hunt"] },
   { name: "Console", kind: "console", aliases: ["logs", "log"] },
   { name: "Activity Monitor", kind: "activity", aliases: ["top", "processes", "performance"] },
+  { name: "GitHub Contributions", kind: "contributions", aliases: ["contributions", "github", "commits", "contribution graph"] },
   { name: "Help", kind: "help" },
   { name: "Trash", kind: "trash" },
 ];
@@ -460,6 +461,7 @@ export function run(input: string, ctx: CommandContext): CommandResult {
           { text: `linkedin  ${LINKS.linkedin}`, href: LINKS.linkedin },
           { text: `youtube   ${LINKS.youtube}`, href: LINKS.youtube },
           { text: `topmate   ${LINKS.topmate}  (book a call)`, href: LINKS.topmate },
+          { text: `business  ${LINKS.business}  (hire me)`, href: LINKS.business },
         ],
       };
     case "rm": {

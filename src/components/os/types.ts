@@ -29,7 +29,8 @@ export type AppKind =
   | "classic"
   | "achievements"
   | "console"
-  | "activity";
+  | "activity"
+  | "contributions";
 
 export interface AppPayload {
   project?: Project;

@@ -5,6 +5,7 @@ export const WIDGETS = [
   { id: "note", name: "Sticky Note" },
   { id: "music", name: "Now Playing" },
   { id: "stack", name: "Most-Used Tech" },
+  { id: "github", name: "GitHub Activity" },
   { id: "tile", name: "Tile Puzzle" },
 ] as const;
 

@@ -19,6 +19,8 @@ import { skillCounts } from "./commands";
 import { useMusic } from "./Music";
 import { log } from "./syslog";
 import TileGame from "./TileGame";
+import { ContribGrid } from "./ContributionsApp";
+import { useContributions } from "./useContributions";
 import { usePrefs } from "./prefs";
 import { widgetMenu, setWidgetShown } from "./widgetMenu";
 import { WIDGETS, type WidgetId } from "./widgetList";
@@ -29,7 +31,7 @@ type Positions = Partial<Record<WidgetId, { x: number; y: number }>>;
 const KEY = "sv-os-widgets";
 const ORDER: WidgetId[] = WIDGETS.map((w) => w.id);
 /** Room each widget takes in the default column (its height plus a gap). */
-const SLOT_H: Partial<Record<WidgetId, number>> = { clock: 172, weather: 125, note: 130, music: 84, stack: 206 };
+const SLOT_H: Partial<Record<WidgetId, number>> = { clock: 172, weather: 125, note: 130, music: 84, stack: 206, github: 150 };
 
 function loadPositions(): Positions {
   try {
@@ -255,6 +257,25 @@ function StackWidget() {
   );
 }
 
+/** The last few months of the GitHub graph; double-click opens the full Contributions window. */
+function GithubWidget() {
+  const state = useContributions();
+  const data = state.status === "ready" ? state.data : null;
+  return (
+    <div>
+      <p className="os-w-label">GitHub activity</p>
+      {data ? (
+        <>
+          <ContribGrid weeks={data.weeks.slice(-13)} label="My GitHub contributions over the last three months" mini />
+          <p className="os-w-dim os-w-contrib-total">{data.total.toLocaleString()} contributions in the last year</p>
+        </>
+      ) : (
+        <p className="os-w-dim">{state.status === "error" ? "GitHub unavailable" : "Loading…"}</p>
+      )}
+    </div>
+  );
+}
+
 const NAME = Object.fromEntries(WIDGETS.map((w) => [w.id, w.name])) as Record<WidgetId, string>;
 
 /** Draggable glass widgets on the desktop (Dashboard-style). Desktop only; which ones show is `prefs.shownWidgets`. */
@@ -356,6 +377,9 @@ export default function Widgets({ showMenu }: { showMenu: (m: ContextMenuState) 
       )}
       {card("weather", "os-widget--weather", <WeatherWidget />, "Dallas weather widget")}
       {card("stack", "os-widget--stack", <StackWidget />, "Tech stack widget")}
+      {card("github", "os-widget--github", <GithubWidget />, "GitHub activity widget (double-click to open Contributions)", () =>
+        wm.launch("contributions"),
+      )}
       {card("tile", "os-widget--tile", <TileGame />, "Sliding tile puzzle widget")}
     </div>
   );

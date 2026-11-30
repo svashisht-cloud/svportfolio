@@ -193,6 +193,7 @@ export default function MenuBar({
         "sep",
         { label: "Classic Environment", run: () => wm.launch("classic") },
         { label: "Activity Monitor", run: () => wm.launch("activity") },
+        { label: "GitHub Contributions", run: () => wm.launch("contributions") },
         { label: "Console", run: () => wm.launch("console") },
         "sep",
         {
@@ -218,6 +219,7 @@ export default function MenuBar({
         { label: "YouTube", run: () => openTab(LINKS.youtube) },
         "sep",
         { label: "Book a Call (Topmate)", run: () => openTab(LINKS.topmate) },
+        { label: "Work With Me (Business Site)", run: () => openTab(LINKS.business) },
       ],
     },
     {

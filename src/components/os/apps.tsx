@@ -13,6 +13,7 @@ import {
   FaPaperPlane,
   FaPlay,
   FaYoutube,
+  FaHandshake,
 } from "react-icons/fa";
 import { experiences, isCurrentRole, projects, type Project } from "@/app/portfolioData";
 import { photos } from "@/app/photos";
@@ -33,6 +34,7 @@ import { SysInfoApp, SysReportApp, UpdateApp } from "./SystemApps";
 import { useCopyLink } from "./useCopyLink";
 import AchievementsApp, { Bug } from "./AchievementsApp";
 import ActivityApp from "./ActivityApp";
+import ContributionsApp from "./ContributionsApp";
 import ConsoleApp from "./ConsoleApp";
 import { ACHIEVEMENTS, noteRoleSeen, unlock, useUnlocked } from "./achievements";
 import RetroApp, { RETRO, type RetroKind } from "./RetroApp";
@@ -236,6 +238,9 @@ function AboutApp() {
       <div className="os-actions">
         <ExternalButton href={LINKS.topmate} primary>
           <TopmateLogo /> Book a call on Topmate
+        </ExternalButton>
+        <ExternalButton href={LINKS.business}>
+          <FaHandshake aria-hidden /> Work with me
         </ExternalButton>
       </div>
 
@@ -662,6 +667,9 @@ function ContactApp({ prefill }: { prefill?: string }) {
         <span className="os-toolbar-note">Opens in your email app</span>
         <ExternalButton href={LINKS.topmate}>
           <TopmateLogo /> Book a call
+        </ExternalButton>
+        <ExternalButton href={LINKS.business}>
+          <FaHandshake aria-hidden /> Hire me
         </ExternalButton>
       </div>
       <div className="os-mail-field">
@@ -1186,5 +1194,7 @@ export const AppBody = memo(function AppBody({
       return <ConsoleApp />;
     case "activity":
       return <ActivityApp />;
+    case "contributions":
+      return <ContributionsApp />;
   }
 });

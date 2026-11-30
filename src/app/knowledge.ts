@@ -1,3 +1,4 @@
+import { EMAIL, LINKS } from "@/components/os/socialLinks";
 import { experiences, isCurrentRole, projects } from "./portfolioData";
 
 /**
@@ -13,14 +14,6 @@ export interface KnowledgeEntry {
   /** Words and phrases that point to this entry (lowercase). */
   keywords: string[];
 }
-
-const EMAIL = "shubhv2@gmail.com";
-const LINKS = {
-  github: "https://github.com/svashisht-cloud",
-  linkedin: "https://www.linkedin.com/in/shubh-vashisht/",
-  youtube: "https://www.youtube.com/@shubhy_vashisht",
-  topmate: "https://topmate.io/shubhvashisht",
-};
 
 const list = (items: string[]) =>
   items.length <= 1
@@ -131,8 +124,14 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
   {
     id: "contact",
     title: "Contact",
-    text: `The best way to reach me is email: ${EMAIL}. You can also find me on GitHub (${LINKS.github}), LinkedIn (${LINKS.linkedin}) and YouTube (${LINKS.youtube}). To book a 1:1 call with me, use Topmate (${LINKS.topmate}).`,
+    text: `The best way to reach me is email: ${EMAIL}. You can also find me on GitHub (${LINKS.github}), LinkedIn (${LINKS.linkedin}) and YouTube (${LINKS.youtube}). To book a 1:1 call with me, use Topmate (${LINKS.topmate}). To hire me for freelance work, see my business site (${LINKS.business}).`,
     keywords: ["contact", "reach", "email", "mail", "linkedin", "github", "youtube", "get in touch", "talk to you", "connect", "topmate", "call", "book", "meeting", "1:1", "mentorship"],
+  },
+  {
+    id: "business",
+    title: "Work with me",
+    text: `I take on freelance work building AI features, dashboards and MVPs. You can see what I offer and get in touch on my business site: ${LINKS.business}`,
+    keywords: ["hire", "hire you", "hiring", "freelance", "contract", "work with you", "work together", "mvp", "business", "services", "client", "rates"],
   },
   {
     id: "resume",
