@@ -13,7 +13,8 @@
 ```
 src/
   app/
-    layout.tsx        — root layout: applies fonts, imports globals.css, sets metadata
+    layout.tsx        — root layout: applies fonts, imports globals.css, sets metadata (metadataBase www.shubhvashisht.com, Open Graph + Twitter summary_large_image)
+    opengraph-image.png / twitter-image.png (+ .alt.txt) — 1200×630 screenshot of the live desktop, used as the link preview when the URL is pasted (Next file convention)
     page.tsx          — renders <Desktop/>; generateMetadata() gives a deep link (`?w=`) its own title/description, so `/` renders per request
     portfolioData.tsx — all content: projects[] and experiences[] (+ types), plus isCurrentRole(), roleStart(), careerSteps() (every role, oldest first, numbered "1.0"…), findWork(name)
     profile.ts        — recruiter facts (headline, location, status {{TODO}}, previously, education) and impact[] (the résumé's before → after numbers)
@@ -327,7 +328,7 @@ interface Project {
 }
 ```
 
-10 personal projects: Forte Resume, Arcfield (freelance practice), AI Interviewer, Search Algorithm Viz, Snake Game, Moral-Fibre, PySvap, Windows XP Clone, Discord Bot, Personal Portfolio (Old).
+11 personal projects: Forte Resume, Arcfield (freelance practice), AI Interviewer, UI Fun, Search Algorithm Viz, Snake Game, Moral-Fibre, PySvap, Windows XP Clone, Discord Bot, Personal Portfolio (Old).
 
 ### Work experience (`experiences: Experience[]`)
 
@@ -398,6 +399,7 @@ The current role is the one whose `dateRange` contains "Present" (`isCurrentRole
 | `music/` | Songs for the Music window (listed in `src/app/songs.ts`): trimski.mp3, hotline-bling.mp3 (128 kbps) |
 | `images/forte2.png` | Forte Resume project icon + window screenshot |
 | `images/MockLoop1.png` | AI Interviewer project icon + window screenshot |
+| `images/uifun.png` | UI Fun project icon + window screenshot (crop of the live site, 1140×506) |
 | `images/xp-clone.png` | Windows XP Clone project icon: an original XP-era scene (sky, hill, window, taskbar), 512×512. `images/windowIcon.png` (a white outline that looked blank) is no longer used |
 | `images/search1.png` | Search Algorithm Viz project icon + window screenshot |
 | `images/snake1.png` | Snake Game project icon + window screenshot |

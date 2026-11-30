@@ -81,6 +81,15 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: "UI Fun",
+    image: "/images/uifun.png",
+    description:
+      "A playful gallery of fun UI components: buttons, loaders, inputs, cards, toggles and text effects. Preview each one live, then copy its HTML, CSS & JS, or copy an AI prompt to build your own. Plain HTML + CSS, no frameworks and no build step, so they work anywhere.",
+    techStack: ["HTML", "CSS", "JavaScript"],
+    projectUrl: "https://ui-fun.vercel.app/",
+    highlights: ["Live previews", "Copy HTML, CSS & JS", "Copy an AI prompt"],
+  },
+  {
     name: "Search Algorithm Viz",
     image: "/images/search1.png",
     description:

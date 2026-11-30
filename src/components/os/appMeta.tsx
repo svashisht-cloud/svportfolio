@@ -333,6 +333,7 @@ const ACCENTS: Record<string, string> = {
   "Forte Resume": "#6366f1",
   Arcfield: "#2fd27a",
   "AI Interviewer": "#0ea5e9",
+  "UI Fun": "#ff5c8a",
   "Search Algorithm Viz": "#2f80ed",
   "Snake Game": "#34a853",
   "Moral-Fibre": "#d93838",

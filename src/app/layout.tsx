@@ -14,6 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  // Absolute base for the link-preview image (src/app/opengraph-image.png).
+  metadataBase: new URL("https://www.shubhvashisht.com"),
   title: "Shubh Vashisht — Software Engineer",
   description:
     "Full-stack and AI engineer building products at the intersection of robotics, language models, and developer tools.",
@@ -22,6 +24,14 @@ export const metadata: Metadata = {
     description:
       "Full-stack and AI engineer building products at the intersection of robotics, language models, and developer tools.",
     type: "website",
+    url: "/",
+    siteName: "Shubh Vashisht",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shubh Vashisht — Software Engineer",
+    description:
+      "Full-stack and AI engineer building products at the intersection of robotics, language models, and developer tools.",
   },
 };
 
